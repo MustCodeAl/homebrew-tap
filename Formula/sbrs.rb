@@ -1,8 +1,8 @@
 class Sbrs < Formula
   desc "SeleniumBase for Rust: browser automation and testing CLI, plus an MCP server"
   homepage "https://github.com/MustCodeAl/seleniumbase-rs"
-  url "https://github.com/MustCodeAl/seleniumbase-rs/archive/refs/tags/v0.9.3.tar.gz"
-  sha256 "8625a6ec22657e812bf997a6a213cc5f3eefa0285798b774a566b13ecf498541"
+  url "https://github.com/MustCodeAl/seleniumbase-rs/archive/refs/tags/v0.15.0.tar.gz"
+  sha256 "8d66ef348068768c3dae10523b1c303df6c4a49877628c8bd10ee5924e201931"
   license "MIT"
   head "https://github.com/MustCodeAl/seleniumbase-rs.git", branch: "main"
 
@@ -30,8 +30,9 @@ class Sbrs < Formula
 
   def caveats
     <<~EOS
-      Completions for bash, zsh and fish are installed. Warp uses them too
-      (Settings > Features > "native shell completions", on by default).
+      Completions for bash, zsh and fish are installed, and man pages (`man sbrs`,
+      `man sbrs-mcp`) are in Homebrew's man1 directory. Warp uses the shell
+      completions too (Settings > Features > "native shell completions", on by default).
 
       Warp Workflows for sbrs are in:
         #{opt_pkgshare}/warp-workflows
@@ -46,5 +47,7 @@ class Sbrs < Formula
     assert_match "shield", shell_output("#{bin}/sbrs plugin list")
     assert_match "Fig.Spec", shell_output("#{bin}/sbrs completions fig")
     assert_match ".TH SBRS", shell_output("#{bin}/sbrs completions man")
+    assert_predicate man1/"sbrs.1", :exist?
+    assert_predicate man1/"sbrs-mcp.1", :exist?
   end
 end
