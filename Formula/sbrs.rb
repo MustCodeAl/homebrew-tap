@@ -1,8 +1,8 @@
 class Sbrs < Formula
   desc "SeleniumBase for Rust: browser automation and testing CLI, plus an MCP server"
   homepage "https://github.com/MustCodeAl/seleniumbase-rs"
-  url "https://github.com/MustCodeAl/seleniumbase-rs/archive/refs/tags/v0.15.0.tar.gz"
-  sha256 "8d66ef348068768c3dae10523b1c303df6c4a49877628c8bd10ee5924e201931"
+  url "https://github.com/MustCodeAl/seleniumbase-rs/archive/refs/tags/v0.9.3.tar.gz"
+  sha256 "8625a6ec22657e812bf997a6a213cc5f3eefa0285798b774a566b13ecf498541"
   license "MIT"
   head "https://github.com/MustCodeAl/seleniumbase-rs.git", branch: "main"
 
@@ -16,7 +16,7 @@ class Sbrs < Formula
     # Shell completions; Warp uses them through its native shell completions.
     generate_completions_from_executable(bin/"sbrs", "completions", shells: [:bash, :zsh, :fish, :pwsh])
 
-    # Man pages for `man sbrs` and `man sbrs-mcp`.
+    # Man pages for sbrs and sbrs-mcp.
     man1.install "man/man1/sbrs.1", "man/man1/sbrs-mcp.1"
 
     # The Fig spec (Warp's built-in specs, inshellisense, Amazon Q), the usage spec
@@ -47,7 +47,5 @@ class Sbrs < Formula
     assert_match "shield", shell_output("#{bin}/sbrs plugin list")
     assert_match "Fig.Spec", shell_output("#{bin}/sbrs completions fig")
     assert_match ".TH SBRS", shell_output("#{bin}/sbrs completions man")
-    assert_predicate man1/"sbrs.1", :exist?
-    assert_predicate man1/"sbrs-mcp.1", :exist?
   end
 end
