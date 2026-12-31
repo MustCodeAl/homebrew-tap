@@ -1,9 +1,9 @@
 class Sbrs < Formula
   desc "SeleniumBase for Rust: browser automation and testing CLI, plus an MCP server"
   homepage "https://github.com/MustCodeAl/seleniumbase-rs"
-  url "https://github.com/MustCodeAl/seleniumbase-rs/archive/refs/tags/v0.16.5.tar.gz"
-  sha256 "0227f3ecdc50485f4c1b78446223f322b13023b057b72b06054553830fe785c8"
-  license "MIT"
+  url "https://github.com/MustCodeAl/seleniumbase-rs/archive/refs/tags/v0.20.0.tar.gz"
+  sha256 "3562095c0d5acc27e2533461ce5495039e636f24a2adb98cb7354451d1e29544"
+  license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/MustCodeAl/seleniumbase-rs.git", branch: "main"
 
   depends_on "rust" => :build
